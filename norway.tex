@@ -1,0 +1,678 @@
+\documentclass[pdf,mathserifaspectratio=169]{beamer}
+\usepackage[orientation=landscape,size=custom,width=16,height=9,scale=0.5,debug]{beamerposter}
+\usepackage{etex}
+\usetheme{ltg}
+
+\usepackage{textcomp}
+\usepackage{ifpdf}
+\usepackage{pxfonts}
+\usepackage[american]{babel} 
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{relsize}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{thumbpdf}
+\usepackage{graphicx}
+\usepackage{fancybox}
+\usepackage{hyperref}
+\usepackage{textcomp}
+\usepackage{pdfpages}
+\usepackage{ulem}
+\usepackage{tikz}
+\usetikzlibrary{arrows,shapes,backgrounds}
+\usepackage{pgfplots,pgfplotstable}
+\usepackage{natbib}
+\usepackage{apalike}
+\bibliographystyle{apalike}
+
+\input{macros}
+
+\usepackage{latexsym}
+\usepackage{graphics}
+\usepackage{color}
+\usepackage{fancyvrb}
+\usepackage{adjustbox}
+
+\usepackage{pifont}\newcommand{\cmark}{\ding{51}}\newcommand{\xmark}{\ding{55}}
+
+\definecolor{oe}{rgb}{0,0,1}
+\definecolor{DarkBlue}{rgb}{0.1,0.1,0.5}
+\definecolor{LightGreen}{rgb}{0.1,0.5,0.1}
+\definecolor{DarkGreen}{rgb}{0,0.2,0}
+\definecolor{Red}{rgb}{0.9,0.0,0.1}
+\definecolor{Dandelion}{cmyk}{0,0.25,0.84,0}
+\definecolor{lgray}{gray}{0.85}
+\definecolor{mgray}{gray}{0.4}
+\definecolor{light}{gray}{.2}
+
+\fboxsep 0pt
+\pgfdeclareimage[height=8mm]{logo}{graphics/logo}
+\pgfdeclareimage[height=8mm]{openeurollm}{graphics/openeurollm}
+\usepackage[many]{tcolorbox}
+\usepackage[absolute,overlay]{textpos}
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+\newcommand{\includelogo}{%
+  \textblockcolor{white}%
+  \begin{textblock}{10}(153,0.25)\pgfuseimage{logo}\end{textblock}}
+
+\begin{document}
+
+\iffalse
+
+\title[]{Welcome to Norway!\hspace{1em}Setting the Stage}
+\author[]{Stephan Oepen, Jussi Karlgren\\ \vskip -4ex}
+\date[]{\color{DarkBlue}November 30, 2026 -- Nordic--Baltic (Open) LLM Builders Summit}
+\institute[]{}
+
+\begin{frame}[fragile,plain]
+  \vskip -1ex
+  \centerline{\includegraphics[height=28mm]{graphics/logo+name}}
+  \vskip -2ex
+  \titlepage
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Welcome, on Behalf of All of Us}
+  \begin{center}
+    \mbox{\includegraphics[width=.95\textwidth]{graphics/programme-committee}}\\[1.5ex]
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Remember, We Only have Nine Hours (1 of 3)}
+  \begin{center}
+    \mbox{\includegraphics[width=.9\textwidth]{graphics/programme1}}\\[1.5ex]
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Remember, We Only have Nine Hours (2 of 3)}
+  \vspace*{-1ex}
+  \begin{center}
+    \mbox{\includegraphics[width=.85\textwidth]{graphics/programme2}}\\[1.5ex]
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Remember, We Only have Nine Hours (3 of 3)}
+  \begin{center}
+    \mbox{\includegraphics[width=.9\textwidth]{graphics/programme3}}\\[1.5ex]
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Looking Ahead:\ Thematic Break-Out Sessions}
+  \begin{center}
+    \fbox{\includegraphics[width=.95\textwidth]{graphics/breakout}}\\[1.5ex]
+  \end{center}
+  \pause
+  \begin{block}{Possible Follow-Up Activities}
+    \begin{center}
+      \scshape\color{DarkBlue}
+      continue dialogue in cross-border thematic working groups\\[.3ex]
+      work towards resource sharing; maybe coordinated joint work
+    \end{center}
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{From the Preregistration Forms}
+  \begin{columns}
+    \begin{column}{.4\textwidth}
+      \begin{center}\smaller
+        \begin{tabular}{lr}
+          \toprule
+          \textbf{Research Focus} & \llap{\textbf{Count}}\\
+          \midrule
+            \alert<3>{Pre-Training Data Acquisition} & 24\\
+            Model-Based Data Selection & 15\\
+            \alert<3>{Permissively Licensed Data} & 21\\
+            \alert<3>{Synthetic Training Data} & 21\\
+            \alert<3>{Continual Pre-Training} & 26\\
+            Pre-Training from Scratch & 18\\
+            \alert<3>{Mid- and Post-Training} & 24\\
+            \alert<3>{Data-Constrained Training} & 23\\
+            \alert<2->{LLM Evaluation Methodology} & 39\\
+            \alert<2->{LLM Benchmark Creation} & 34\\
+            LLM Development Infrastructure & 15\\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+    \end{column}
+    \begin{column}{.6\textwidth}
+      \begin{center}\smaller
+        \begin{tabular}{lr}
+          \toprule
+          \textbf{Topic of Interest} & \llap{\textbf{Score}}\\
+          \midrule
+            \alert<2->{Ongoing or Planned LLM R\&D} & 34\\
+            Large-Scale Training Data Provisioning & 17\\
+            \alert<3>{Coordination within Country or Language} & 21\\
+            \alert<3>{Nordic–Baltic Use Cases or Pilot Applications} & 20\\
+            \alert<2->{Data Acquisition and Sharing} & 35\\
+            Open Science (Transparency, Legal Compliance) & 19\\
+            Coordination of Joint Training from Scratch & 13\\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{What Would be a Realistic Nordic--Baltic Ambition?}
+  \vspace*{-.2ex}
+  \begin{center}
+    \mbox{\includegraphics[width=.65\textwidth]{graphics/nordisc-kvante}}\\[1.5ex]
+  \end{center}
+\end{frame}
+
+\fi
+
+\title[]{R\&D for (Open) Large Language Models in Norway}
+\author[]{Stephan Oepen (University of Oslo) \& Yngvil Beyer (National Library of Norway)\\ \vskip -4ex}
+\date[]{\color{DarkBlue}November 30, 2026 -- Nordic--Baltic (Open) LLM Builders Summit}
+\institute[]{}
+
+\begin{frame}[fragile,plain]
+  \vskip -1ex
+  \centerline{\includegraphics[height=28mm]{graphics/logo+name}}
+  \vskip -2ex
+  \titlepage
+\end{frame}
+
+
+\begin{frame}[fragile,plain]
+  \begin{columns}
+    \begin{column}{0.4\textwidth}
+      \vspace*{-8ex}
+      \begin{center}
+        \fontsize{7cm}{7cm}\selectfont\bfseries 0
+      \end{center}      
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{center}\renewcommand{\baselinestretch}{1.5}
+        \fontsize{1.1cm}{1.1cm}\selectfont\bfseries
+        Background,\\ Preliminaries
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Norway:\ A Small Country in the North}
+  \begin{columns}
+    \begin{column}{.3\textwidth}
+      \begin{center}
+        \mbox{\includegraphics[width=.93\textwidth]{graphics/norwegian-flag.jpg}}\\[1.5ex]
+      \end{center}
+    \end{column}
+    \begin{column}{.65\textwidth}
+      \begin{center}\larger
+        \scshape\color{DarkBlue}
+        norwegian bokmål\\[5ex]
+        norwegian nynorsk\\[5ex]
+        s{\'a}mi languages\\
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{The Norwegian LLM Ecosystem Today (As we See it)}
+  \pause
+  \vskip 0ex
+  \begin{block}{National Library -- «Språkmodellfabrikken»}
+    \begin{center}
+      \scshape\color{DarkBlue}
+      development av application-ready models for norwegian and sámi;\\[.2ex]
+      national budget {\smaller 2025 \& 2026}:\ base funding \& rights, not research.
+    \end{center}
+  \end{block}
+  \pause
+  %
+  % https://www.forskningsradet.no/nyheter/2025/investere-milliarder-infrastruktur-tungregning/
+  %
+  \begin{block}{Sigma2 -- GPU Capacity and HPC Competencies}
+    \begin{center}
+      \scshape\color{DarkBlue}
+      large-scale e-infrastructures as essential llm precondition;\\[.2ex]
+      in comparison to e.g.\ finland or switzerland, norway is behind.
+    \end{center}
+  \end{block}
+  \pause
+  \begin{block}{AI Norge \& \textit{New Nordics AI} -- AI-Driven Innovation, Regulation, Compliance}
+    \begin{center}
+      \scshape\color{DarkBlue}
+      broad view on ai; not focussed on research or language models.
+    \end{center}
+  \end{block}
+  \pause
+  \begin{block}{NTNU \& UiO (\& National Library) -- Foundational and Applied Research}
+    \begin{center}
+      \scshape\color{red}
+      some activity in national and european research projects;\\[.2ex]
+      isolated and fragmented; no ai center has llms as its focus.
+%      utfordrende for isolerte fagmiljøer å henge med internasjonalt.
+    \end{center}
+  \end{block}
+\end{frame}
+
+\iffalse
+\begin{frame}[fragile]\includelogo
+  \frametitle{2024:\ M\'imir Consultation by Department of Culture}
+  \vskip -4ex
+  \begin{center}
+    \fbox{\includegraphics[width=.645\textwidth]{graphics/mimir}}\\[-.5ex]
+    \color{DarkGreen}{\smaller\url{https://aclanthology.org/2025.nodalida-1.59/}}
+  \end{center}
+\end{frame}
+\fi
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Februar 5:\ Renewed and Intensified Collaboration}
+  \vskip -1ex
+  \begin{columns}
+    \begin{column}{.7\textwidth}
+      \begin{center}
+        \fbox{\includegraphics[width=.95\textwidth]{graphics/260205}}\\[1.5ex]
+      \end{center}
+    \end{column}
+%    \pause
+    \begin{column}{.3\textwidth}
+      \begin{center}
+        \includegraphics[width=.95\textwidth]{graphics/nb.png}\\[1.5ex]
+        \includegraphics[width=.94\textwidth]{graphics/ntnu}\\[1.5ex]
+        \includegraphics[width=.95\textwidth]{graphics/uio}\\[2.5ex]
+%        \pause
+        \includegraphics[width=.93\textwidth]{graphics/sigma2}\\[1.5ex]
+        \includegraphics[width=.95\textwidth]{graphics/lcn}\\
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{June 8:\ National Status Analysis \& «Klyngas anbefalinger»}
+  \vskip -1ex
+  \begin{columns}
+    \begin{column}{.6\textwidth}
+      \begin{center}
+        \fbox{\includegraphics[width=.86\textwidth]{graphics/anbefalinger}}\\[1.5ex]
+      \end{center}
+    \end{column}
+    \begin{column}{.4\textwidth}
+      \begin{center}
+        \includegraphics[width=\textwidth]{graphics/qr}\\[.5ex]
+        \color{DarkGreen}{\smaller[3]\url{https://spr\aa kmodellklynge.no/}}\\
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{The Path ahead:\ Fall 2026 and into a New Year}
+  \vskip -1ex
+  \begin{columns}
+    \begin{column}{.3\textwidth}
+      \begin{center}
+        \mbox{\includegraphics[height=1.4cm]{graphics/nr}}\\[.5ex]
+        \mbox{\includegraphics[height=1.1cm]{graphics/simula}}\\[.75ex]
+        \mbox{\includegraphics[height=1.5cm]{graphics/uib}}\\[.5ex]
+        \mbox{\includegraphics[height=1.3cm]{graphics/uis}}\\[.5ex]
+        \mbox{\includegraphics[height=1.5cm]{graphics/uit}}\\[.5ex]
+      \end{center}
+    \end{column}
+    \begin{column}{.7\textwidth}
+      \begin{center}
+        \fbox{\includegraphics[width=.8\textwidth]{graphics/summit}}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile,plain]
+  \begin{columns}
+    \begin{column}{0.4\textwidth}
+      \vspace*{-8ex}
+      \begin{center}
+        \fontsize{7cm}{7cm}\selectfont\bfseries 1
+      \end{center}      
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{center}\renewcommand{\baselinestretch}{1.5}
+        \fontsize{1.1cm}{1.1cm}\selectfont\bfseries
+        NorwAI\\ Center\\ (NTNU)
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{For Example:\ NorGLM (EMNLP 2024)}
+  \vskip -4ex
+  \begin{center}
+    \fboxsep 3pt
+    \fbox{\includegraphics[width=.65\textwidth]{graphics/norglm}}\\
+    \color{DarkGreen}{\smaller\url{https://aclanthology.org/2024.emnlp-main.317/}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{For Example:\ Nordic Collaboration (LREC 2026)}
+  \vskip -1ex
+  \begin{center}
+    \fbox{\includegraphics[width=.75\textwidth]{graphics/trustllm}}\\[0ex]
+    \color{DarkGreen}{\smaller\url{https://lrec.elra.info/lrec2026-main-838}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Recently, Focus on Model Adaptation \& Domain Adaptation}
+  \vskip -4ex
+  \begin{center}
+    \fboxsep 3pt
+    \fbox{\includegraphics[width=.75\textwidth]{graphics/norwai}}\\[1ex]
+    \color{DarkGreen}{\smaller\url{https://huggingface.co/NorwAI}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile,plain]
+  \begin{columns}
+    \begin{column}{0.4\textwidth}
+      \vspace*{-8ex}
+      \begin{center}
+        \fontsize{7cm}{7cm}\selectfont\bfseries 2
+      \end{center}      
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{center}\renewcommand{\baselinestretch}{1.5}
+        \fontsize{1.1cm}{1.1cm}\selectfont\bfseries
+        Language Technology\\ Group (UiO)
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{For Example:\ NorEval (ACL 2025)}
+  \vskip -4ex
+  \begin{center}
+    \fbox{\includegraphics[width=.72\textwidth]{graphics/noreval}}\\[-.5ex]
+    \color{DarkGreen}{\smaller\url{https://aclanthology.org/2025.findings-acl.181/}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{For Example:\ Dual-Objective Pre-Training (ICLR 2026)}
+  \vskip -4ex
+  \begin{center}
+    \fbox{\includegraphics[width=.645\textwidth]{graphics/dual-objective}}\\[-.5ex]
+    \color{DarkGreen}{\smaller\url{https://mlanthology.org/iclr/2026/samuel2026iclr-dualobjective/}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{For Example:\ Norwegian Post-Training (ICLR 2026)}
+  \vskip -4ex
+  \begin{center}
+    \fbox{\includegraphics[width=.675\textwidth]{graphics/iclr}}\\[-.5ex]
+    \color{DarkGreen}{\smaller\url{https://mlanthology.org/iclr/2026/samuel2026iclr-fluent/}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{For Example:\ European Collaboration (LREC 2026)}
+  \vskip -4ex
+  \begin{center}
+    \fbox{\includegraphics[width=.675\textwidth]{graphics/hplt3}}\\[-.5ex]
+    \color{DarkGreen}{\smaller\url{https://lrec.elra.info/lrec2026-main-110}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Prelude 9B Continually Adapted to Norwegian}
+  \vspace*{-.2ex}
+  \begin{center}
+    \mbox{\includegraphics[width=.85\textwidth]{graphics/norprelude}}\\[1.5ex]
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo % oe
+  \frametitle{OpenEuroLLM MultiSynt:\ MT of Hiqh-Quality English}
+  \vskip 1ex
+  \begin{columns}
+    \begin{column}{.6\textwidth}
+    \fboxsep 0pt
+    \fbox{\includegraphics[width=\textwidth]{graphics/gains-compute}}
+    \end{column}
+    \pause
+    \begin{column}{.4\textwidth}
+      \vskip -.5ex
+      \begin{itemize}\itemsep 8pt
+      \item
+        Averaged over \alert{five languages}
+        (\textsc{dan}, \textsc{ita}, \textsc{nld}, \textsc{por}, \textsc{swe});
+      \item
+        tested on a \alert{good half dozen}
+        multilingual benchmarks;
+      \item
+        major commotion last fall:
+        \alert{synthetic data} seems to rule.
+      \pause
+      \vskip 2.5ex
+      \item
+        \alert{Methodological caveats} about
+        early pretraining evaluation;
+      \item
+        majority of benchmarks were
+        \alert{translated from (US) English}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Native Benchmarks:\ Your Mileage May Vary}
+  \vskip 10ex
+  \begin{center}
+    \includegraphics[width=.48\textwidth]{graphics/noridiom_nob}\hfill
+    \includegraphics[width=.48\textwidth]{graphics/nrkqa_nob}\\[5ex]
+    {\color{DarkGreen}\url{https://ltgoslo.github.io/llm-dashboard/multisynt/?lang=Norwegian}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile,plain]
+  \begin{columns}
+    \begin{column}{0.4\textwidth}
+      \vspace*{-8ex}
+      \begin{center}
+        \fontsize{7cm}{7cm}\selectfont\bfseries 3
+      \end{center}      
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{center}\renewcommand{\baselinestretch}{1.5}
+        \fontsize{1.1cm}{1.1cm}\selectfont\bfseries
+        National\\ Library
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
+
+\begin{frame}[fragile]\includelogo % oe
+  \frametitle{The Consortium:\ 21 Partners, 9 European Countries}
+  \begin{center}
+    \vspace*{-2.5ex}
+    \fboxsep 0pt
+    \fbox{\includegraphics[width=\textwidth, page=3, trim={0.6cm 1cm 1.5cm 2cm}, clip]{consortium}}\\[1ex]
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo % oe
+  \frametitle{The Consortium:\ 21 Partners, 9 European Countries}
+  \begin{center}
+    \vspace*{-2.5ex}
+    \fboxsep 0pt
+    \fbox{\includegraphics[width=\textwidth, page=4, trim={0.6cm 1cm 1.5cm 2cm}, clip]{consortium}}\\[1ex]
+  \end{center}
+\end{frame}
+
+%
+% a little less than 50b tokens for both languages;
+% nynorsk heavily upsampled (up to factor of ten);
+% nynorsk about 40% of total
+%
+\begin{frame}[fragile]\includelogo % oe
+  \frametitle{2026 Pretraining Data Mix:\ 10 Trillion Tokens}
+  \vskip -1ex
+  \begin{center}
+    \fbox{\includegraphics[width=.98\textwidth]{graphics/baby}}
+  \end{center}
+  \vskip -1ex
+  \begin{block}{Norwegian:\ \textit{Bokmål} and \textit{Nynorsk}}
+    \begin{center}
+      \vskip .5ex
+      \scshape\color{DarkBlue}
+      close to \alert{{\smaller 50}b tokens} for both languages:\ \alert{about {\smaller 0.5} percent};\\[0.3ex]
+
+      almost {\smaller 40} percent nynorsk; \alert{heavily upsampled} (up to ten times);\\[0.3ex]
+      using all available nynorsk, but \alert{only about {\smaller 1/3} of all bokmål};\\[0.3ex]
+      \alert{one third} of data ({\smaller 17}b tokens) \alert{machine translated} from english.
+    \end{center}
+  \end{block}
+  \pause
+  \vskip .5ex
+  \centerline{\scshape\color{DarkBlue} english-first pretraining as ``best practice'':\ ``general capabilities''}
+\end{frame}
+
+\begin{frame}[fragile,c]\includelogo
+  \frametitle{For Example, Translating from ``High-Quality'' English}
+  \vskip -1ex
+  \begin{columns}
+    \begin{column}{.28\textwidth}
+      \begin{center}
+        \includegraphics[width=.92\textwidth]{graphics/multisynt-mt}
+      \end{center}      
+    \end{column}
+    \begin{column}{.72\textwidth}
+      \begin{center}
+        \includegraphics[width=.8\textwidth]{graphics/gains-compute}\\[1ex]
+        \textcolor{DarkGreen}{\url{https://arxiv.org/abs/2607.00890}}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{``Native'' Benchmarks:\ Your Mileage May Vary}
+  \vskip 10ex
+  \begin{center}
+    \includegraphics[width=.48\textwidth]{graphics/noridiom_nob}\hfill
+    \includegraphics[width=.48\textwidth]{graphics/nrkqa_nob}\\[5ex]
+    {\color{DarkGreen}\url{https://ltgoslo.github.io/llm-dashboard/multisynt/?lang=Norwegian}}
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile,plain]
+  \begin{columns}
+    \begin{column}{0.4\textwidth}
+      \vspace*{-8ex}
+      \begin{center}
+        \fontsize{7cm}{7cm}\selectfont\bfseries 4
+      \end{center}      
+    \end{column}
+    \begin{column}{0.65\textwidth}
+      \begin{center}\renewcommand{\baselinestretch}{1.5}
+        \fontsize{1.1cm}{1.1cm}\selectfont\bfseries
+        Wrap-Up\\ Outlook
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Open-Weights $\neq$ Open Science}
+  \vskip -1ex
+  \begin{columns}
+    \begin{column}{.36\textwidth}
+      \begin{center}
+        \includegraphics[width=\textwidth]{graphics/fsf}
+      \end{center}
+    \end{column}
+    \begin{column}{.6\textwidth}
+      \begin{block}{Open Source: Four Essential Freedoms}
+        \begin{center}
+          \scshape\color{DarkBlue}
+          run as you wish; study and change; redistribute; share derivatives.
+        \end{center}
+      \end{block}
+      \pause
+      \begin{block}{Open Science Language Models}
+        \begin{center}
+          \scshape\color{DarkBlue}
+          model weights (and checkpoints);\\
+          training data (or reproducible);\\
+          open-source software stack;\\
+          non-discriminatory terms of use\\
+          open inference endpoints.
+        \end{center}
+      \end{block}
+      \pause
+      \begin{center}
+        \includegraphics[width=.95\textwidth]{graphics/artanalysis}
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Switzerland, for Example:\ Alps \& Apertus}
+  \vskip 2ex
+  \begin{columns}
+    \begin{column}{.5\textwidth}
+      \begin{center}
+        \fbox{\includegraphics[width=.95\textwidth]{graphics/alps}}\\[1.5ex]
+      \end{center}
+    \end{column}
+    \begin{column}{.5\textwidth}
+      \begin{center}
+        \fbox{\includegraphics[width=.95\textwidth]{graphics/apertus}}\\[1.5ex]
+      \end{center}
+    \end{column}
+  \end{columns}
+  \pause
+  \vskip 5ex
+  \begin{center}
+    \begin{center}
+      \scshape\color{DarkBlue}
+      three sites (eth, epfl, cscs):\ cohesive team; \alert{prioritized gpu access};\\[.8ex]
+      currently strongest \alert{fully open}, \alert{multilingual} models ({\smaller 9}b \& {\smaller 70}b).
+    \end{center}    
+  \end{center}
+\end{frame}
+
+\begin{frame}[fragile]\includelogo
+  \frametitle{Kontakt}
+  \vskip 0ex
+  \begin{center}
+    \color{DarkGreen}
+    \textbf{Stephan Oepen}\\[.5ex]
+    Language Technology Group\\
+    University of Oslo\\[0.5ex]
+    \texttt{oe@ifi.uio.no}\\[1.5ex]
+    \fbox{\includegraphics[height=20ex]{graphics/qr}}\\
+    \textcolor{DarkGreen}{\url{https://spr\aa kmodellklynge.no/}}\\
+    \textcolor{DarkGreen}{\url{https://www.openeurollm.eu//}}
+  \end{center}
+\end{frame}
+
+
+\end{document}
